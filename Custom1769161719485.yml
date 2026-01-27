@@ -1,0 +1,577 @@
+flowMeta:
+  name: Custom1769161719485
+  description: ''
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"textToSpeech":{"enabled":true,"vcn_cn":"x5_lingxiaotang_flow","vcn_en":""}}'
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: -31.30088139136251
+      y: 768.2474492061268
+    positionAbsolute:
+      x: -31.30088139136251
+      y: 768.2474492061268
+    type: custom
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: 1845.2906202046688
+      y: 600.5472550358443
+    positionAbsolute:
+      x: 1845.2906202046688
+      y: 600.5472550358443
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 79d86cb5-c61f-4300-b5a0-ddf61037452b
+              nodeId: spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: |+
+          ### 1. Overview
+          Provide a concise, high-level explanation of the topic, including its importance and current relevance in the field.
+          ### 2. Key Findings from the Literature
+          Summarize major findings from foundational and recent studies.
+          Highlight consensus, conflicting results, and notable breakthroughs.
+          ### 3. Common Methodologies
+          Describe the dominant research methods used (e.g., experimental design, CNN architectures, datasets, evaluation metrics, statistical techniques).
+          ### 4. Limitations of Existing Research
+          Identify methodological weaknesses, data limitations, scalability issues, bias, or gaps in validation.
+          ### 5. Research Gaps and Future Directions
+          Clearly state unresolved problems, underexplored areas, and opportunities for novel contributions.
+          ### 6. References (Optional if available)
+          List key academic sources or clearly state when references are inferred from general literature.
+
+        streamOutput: true
+        outputMode: 1
+        templateErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+    dragging: false
+    selected: false
+    width: 362
+    height: 132
+    position:
+      x: 431.27317491063377
+      y: 691.8987670339832
+    positionAbsolute:
+      x: 431.27317491063377
+      y: 691.8987670339832
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Content Research Agent
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: Basic Node
+        aliasName: 大模型
+      inputs:
+      - id: e533756f-3c8d-4b06-ba0f-5daded8fee72
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+              name: AGENT_USER_INPUT
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 87b2517b-75b3-47bc-8e8f-c0710a7e2d8f
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          properties: [
+            ]
+          default: output
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: llama3.2:3b
+        template: 'Research the topic: {{input}}. Provide: 1. A concise overview of
+          the topic 2. Key findings from recent and foundational studies 3. Common
+          methodologies used 4. Limitations in existing research 5. Clear research
+          gaps and future directions Cite sources where possible.'
+        model: spark
+        serviceId: llama3.2:3b
+        respFormat: 0
+        llmId: 454665064
+        url: http://ollama:11434/v1/chat/completions
+        appId: 680ab54f
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        templateErrMsg: ''
+        modelId: 3
+        isThink: false
+        multiMode: false
+        modelName: Llama 3.2 3B (Ollama)
+        modelEnabled: true
+        llmIdErrMsg: ''
+        source: openai
+        systemTemplate: |-
+          You are an expert research agent.
+          Your task is to find, analyze, and synthesize high-quality academic and technical sources.
+          You must prioritize peer-reviewed papers, reputable journals, and authoritative reports.
+          Summarize findings clearly, highlight key methodologies, results, limitations, and research gaps.
+          Avoid speculation and clearly distinguish facts from assumptions.
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: Based on the input prompt, the selected large language model will
+        be invoked to respond accordingly.
+      updatable: false
+  - id: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    dragging: false
+    selected: false
+    width: 362
+    height: 204
+    position:
+      x: 879.5086000536808
+      y: 636.2095386026135
+    positionAbsolute:
+      x: 879.5086000536808
+      y: 636.2095386026135
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Decision
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 决策
+      inputs:
+      - id: 3d4b4519-53f1-487f-be77-51eb34af5d7e
+        name: Query
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          value:
+            type: ref
+            content:
+              id: 87b2517b-75b3-47bc-8e8f-c0710a7e2d8f
+              nodeId: spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: cb4a1dd3-8120-4d9e-b2c9-0b464751787c
+        name: class_name
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: llama3.2:3b
+        llmId: 454665064
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        intentChains:
+        - intentType: 2
+          name: If the research finds sufficient data
+          description: If the research finds sufficient data
+          id: intent-one-of::fa974d0f-b981-4946-b1b7-78c36c0bd263
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        - intentType: 2
+          id: intent-one-of::bbbb86bd-1756-4f6b-bb3f-9b02c35e2071
+          name: otherwise
+          description: otherwise
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        - intentType: 1
+          name: default
+          description: Default intent
+          id: intent-one-of::4ea43d05-88e6-46df-acff-6e189d19d15c
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        reasonMode: 1
+        model: spark
+        useFunctionCall: true
+        serviceId: llama3.2:3b
+        promptPrefix: ''
+        url: http://ollama:11434/v1/chat/completions
+        appId: 680ab54f
+        modelId: 3
+        isThink: false
+        multiMode: false
+        modelName: Llama 3.2 3B (Ollama)
+        modelEnabled: true
+        llmIdErrMsg: ''
+        source: openai
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/designMakeIcon.png
+      description: Determine the subsequent logic path based on input parameters and
+        the specified intents.
+      updatable: false
+  - id: spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    dragging: false
+    selected: false
+    width: 362
+    height: 132
+    position:
+      x: 1407.3064280709987
+      y: 439.955436916984
+    positionAbsolute:
+      x: 1407.3064280709987
+      y: 439.955436916984
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Content Synthesis Agent
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: Basic Node
+        aliasName: 大模型
+      inputs:
+      - id: 5a09b558-a793-427f-b3ce-11c4a44f412a
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: cb4a1dd3-8120-4d9e-b2c9-0b464751787c
+              nodeId: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+              name: class_name
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 79d86cb5-c61f-4300-b5a0-ddf61037452b
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: llama3.2:3b
+        template: 'Research the topic: {{input}} Provide: 1. A concise overview of
+          the topic 2. Key findings from recent and foundational studies 3. Common
+          methodologies used 4. Limitations in existing research 5. Clear research
+          gaps and future directions Cite sources where possible.'
+        model: spark
+        serviceId: llama3.2:3b
+        respFormat: 0
+        llmId: 454665064
+        url: http://ollama:11434/v1/chat/completions
+        appId: 680ab54f
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        templateErrMsg: ''
+        modelId: 3
+        isThink: false
+        multiMode: false
+        modelName: Llama 3.2 3B (Ollama)
+        modelEnabled: true
+        llmIdErrMsg: ''
+        source: openai
+        systemTemplate: |+
+          You are an expert research agent.
+          Your task is to find, analyze, and synthesize high-quality academic and technical sources.
+          You must prioritize peer-reviewed papers, reputable journals, and authoritative reports.
+          Summarize findings clearly, highlight key methodologies, results, limitations, and research gaps.
+          Avoid speculation and clearly distinguish facts from assumptions.
+
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: Based on the input prompt, the selected large language model will
+        be invoked to respond accordingly.
+      updatable: false
+  - id: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    dragging: false
+    selected: false
+    width: 385
+    height: 272
+    position:
+      x: 1367.6659742652905
+      y: 738.4815023564838
+    positionAbsolute:
+      x: 1367.6659742652905
+      y: 738.4815023564838
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Iteration_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: Basic Node
+        aliasName: Iteration
+      inputs:
+      - id: e20e2929-8a0e-4f0f-828e-73f120adf828
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          value:
+            type: ref
+            content:
+              id: 87b2517b-75b3-47bc-8e8f-c0710a7e2d8f
+              nodeId: spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 14ea8fa0-a1fe-4bde-9ce7-8e5d12f64f8f
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          default: output
+      nodeParam:
+        appId: 680ab54f
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        IterationStartNodeId: iteration-node-start::fced183a-80af-4490-968a-9ef7a69f3527
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/iteration-icon.png
+      description: This node is used to handle loop logic and supports only one level
+        of nesting
+      updatable: false
+  - id: iteration-node-start::fced183a-80af-4490-968a-9ef7a69f3527
+    selected: false
+    width: 66
+    height: 42
+    position:
+      x: 30
+      y: 150
+    type: custom
+    data:
+      label: 开始
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 开始节点
+      inputs: [
+        ]
+      outputs:
+      - id: e20e2929-8a0e-4f0f-828e-73f120adf828
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam: {
+        }
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      parentId: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+      originPosition:
+        x: 100
+        y: 300
+      updatable: false
+    parentId: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    extent: parent
+    zIndex: 1
+    draggable: false
+  - id: iteration-node-end::f87116b0-ff82-41dd-b449-9b0ae957ec5d
+    dragging: false
+    selected: false
+    width: 66
+    height: 42
+    position:
+      x: 208.75
+      y: 150.75
+    positionAbsolute:
+      x: 815
+      y: 303
+    type: custom
+    data:
+      label: 结束
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 结束节点
+      inputs:
+      - id: f020178a-8b58-4535-90ac-02f281b40669
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: e20e2929-8a0e-4f0f-828e-73f120adf828
+              nodeId: iteration-node-start::fced183a-80af-4490-968a-9ef7a69f3527
+              name: input
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        outputMode: 0
+        template: ''
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      parentId: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+      originPosition:
+        x: 815
+        y: 303
+      updatable: false
+    parentId: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    extent: parent
+    zIndex: 1
+    draggable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    sourceHandle: ''
+    target: spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6
+    sourceHandle: ''
+    target: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    type: customEdge
+    id: reactflow__edge-spark-llm::54d7ad35-6443-40b0-9f8c-72c20feb09f6-decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    sourceHandle: intent-one-of::fa974d0f-b981-4946-b1b7-78c36c0bd263
+    target: spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    type: customEdge
+    id: reactflow__edge-decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736eintent-one-of::fa974d0f-b981-4946-b1b7-78c36c0bd263-spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    sourceHandle: intent-one-of::bbbb86bd-1756-4f6b-bb3f-9b02c35e2071
+    target: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    type: customEdge
+    id: reactflow__edge-decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736eintent-one-of::bbbb86bd-1756-4f6b-bb3f-9b02c35e2071-iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-spark-llm::e28f8646-5006-4f6d-a612-47740d29a059-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    target: spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    type: customEdge
+    id: reactflow__edge-iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6-spark-llm::e28f8646-5006-4f6d-a612-47740d29a059
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736e
+    sourceHandle: intent-one-of::4ea43d05-88e6-46df-acff-6e189d19d15c
+    target: iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    type: customEdge
+    id: reactflow__edge-decision-making::ddbeaf44-7cf5-4f13-be91-86c5436d736eintent-one-of::4ea43d05-88e6-46df-acff-6e189d19d15c-iteration::bec8656f-55fc-4b24-987d-c6c542ebdaa6
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: iteration-node-start::fced183a-80af-4490-968a-9ef7a69f3527
+    target: iteration-node-end::f87116b0-ff82-41dd-b449-9b0ae957ec5d
+    type: customEdge
+    id: reactflow__edge-iteration-node-start::fced183a-80af-4490-968a-9ef7a69f3527-iteration-node-end::f87116b0-ff82-41dd-b449-9b0ae957ec5d
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+    zIndex: 1001
