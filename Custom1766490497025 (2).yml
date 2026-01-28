@@ -1,0 +1,472 @@
+flowMeta:
+  name: Custom1766490497025
+  description: ''
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"textToSpeech":{"enabled":true,"vcn_cn":"x5_lingxiaotang_flow","vcn_en":""}}'
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: -25.109019607843152
+      y: 521.7086666666667
+    positionAbsolute:
+      x: -25.109019607843152
+      y: 521.7086666666667
+    type: custom
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: 2140.5893071726405
+      y: 350.53563593672243
+    positionAbsolute:
+      x: 2140.5893071726405
+      y: 350.53563593672243
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 7a45fafd-8fd3-4b15-aa6b-5eb0d665758d
+              nodeId: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+              name: class_name
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: '{{output}}'
+        streamOutput: true
+        outputMode: 1
+        reasoningTemplate: '{{output}}'
+        templateErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3
+    dragging: false
+    selected: false
+    width: 362
+    height: 108
+    position:
+      x: 463.2430656425063
+      y: 499.3919695459274
+    positionAbsolute:
+      x: 463.2430656425063
+      y: 499.3919695459274
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Online Search_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 工具
+        aliasName: 工具
+      inputs:
+      - id: 08873178-1dc3-48ea-816d-75ce7cee9414
+        name: search
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: literal
+            content: Tesla electric vehicle market
+            contentErrMsg: ''
+        description: Company name or market topic (e.g., "Tesla electric vehicle market").
+        required: true
+        disabled: false
+      - id: 4c0d9cd2-d725-46b5-9312-2366cd9bf879
+        name: per_page
+        nameErrMsg: ''
+        schema:
+          type: integer
+          value:
+            type: literal
+            content: '10'
+            contentErrMsg: ''
+        description: Number of results to return (max 200).
+        required: false
+        disabled: false
+      - id: 8f01f2c3-3cae-402c-a096-2f20967877f5
+        name: sort
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: literal
+            content: relevance_score:desc
+            contentErrMsg: ''
+        description: Fields to return from the API.
+        required: false
+        disabled: false
+      - id: e4e26b47-839d-455e-8826-8e3cca33a61c
+        name: select
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: literal
+            content: title,publication_year,authorships
+            contentErrMsg: ''
+        description: Skip disambiguation blocks
+        required: false
+        disabled: false
+      outputs:
+      - id: f74e0893-97fc-4e81-9c4b-84c2f3d96351
+        name: data
+        schema:
+          type: object
+          properties: [
+            ]
+      nodeParam:
+        appId: 680ab54f
+        code: ''
+        pluginId: tool@92322b310421000
+        operationId: Online Search-bXi6Vl8V
+        toolDescription: Online Search
+        version: V3.0
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        businessInput: [
+          ]
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/tool-icon.png
+      updatable: false
+      isLatest: true
+  - id: spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+    dragging: false
+    selected: true
+    width: 362
+    height: 132
+    position:
+      x: 921.7125122802379
+      y: 521.1583903197853
+    positionAbsolute:
+      x: 921.7125122802379
+      y: 521.1583903197853
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Large Model_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: Basic Node
+        aliasName: 大模型
+      inputs:
+      - id: 03dd79bf-3858-40a9-9649-c80b4138e65b
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: object
+          value:
+            type: ref
+            content:
+              id: f74e0893-97fc-4e81-9c4b-84c2f3d96351
+              nodeId: plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3
+              name: data
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: b5a1d9ff-6b6a-4bc2-9f47-98898f7e35e2
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: llama3.2:3b
+        template: |-
+          Analyze the news snippets and extract key market sentiment and risks.
+          {{input}}
+        model: spark
+        serviceId: llama3.2:3b
+        respFormat: 0
+        llmId: 454665064
+        url: http://ollama:11434/v1/chat/completions
+        appId: 680ab54f
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        templateErrMsg: ''
+        modelId: 3
+        isThink: false
+        multiMode: false
+        modelName: Llama 3.2 3B (Ollama)
+        modelEnabled: true
+        llmIdErrMsg: ''
+        source: openai
+        systemTemplate: |-
+          Analyze the news snippets and extract key market sentiment and risks.
+          {{input}}
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: Based on the input prompt, the selected large language model will
+        be invoked to respond accordingly.
+      updatable: false
+  - id: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    dragging: false
+    selected: false
+    width: 362
+    height: 204
+    position:
+      x: 1405.078788374302
+      y: 516.1857584240398
+    positionAbsolute:
+      x: 1405.078788374302
+      y: 516.1857584240398
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Decision_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 决策
+      inputs:
+      - id: 25dc4da8-9d4e-4690-8ad3-70a0fee7003c
+        name: Query
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: b5a1d9ff-6b6a-4bc2-9f47-98898f7e35e2
+              nodeId: spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 7a45fafd-8fd3-4b15-aa6b-5eb0d665758d
+        name: class_name
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: llama3.2:3b
+        llmId: 454665064
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        intentChains:
+        - intentType: 2
+          name: If the sentiment is 'Negative'
+          description: If the sentiment is 'Negative'
+          id: intent-one-of::3f320a04-35a0-4a55-ac8e-af82b8b9dac8
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        - intentType: 2
+          id: intent-one-of::aa9042e6-6965-4494-b655-56020a403916
+          name: If the sentiment 'Positive'
+          description: If the sentiment 'Positive'
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        - intentType: 1
+          name: default
+          description: Default intent
+          id: intent-one-of::9fc27476-104c-457f-9146-db1a3b5fd20b
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        reasonMode: 1
+        model: spark
+        useFunctionCall: true
+        serviceId: llama3.2:3b
+        promptPrefix: ''
+        url: http://ollama:11434/v1/chat/completions
+        appId: 680ab54f
+        llmIdErrMsg: ''
+        modelId: 3
+        isThink: false
+        multiMode: false
+        modelName: Llama 3.2 3B (Ollama)
+        modelEnabled: true
+        source: openai
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/designMakeIcon.png
+      description: Determine the subsequent logic path based on input parameters and
+        the specified intents.
+      updatable: false
+  - id: message::236c49f6-68ef-4444-baeb-ec145a206e86
+    selected: false
+    width: 362
+    height: 108
+    position:
+      x: 1866.8970408839218
+      y: 516.1857584240398
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: Message_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 消息
+      inputs:
+      - id: 792ff144-d494-44f5-8abd-3ea96fda30bc
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: b5a1d9ff-6b6a-4bc2-9f47-98898f7e35e2
+              nodeId: spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: a94f905f-27bb-432c-aaf5-9bd80b16a091
+        name: output_m
+        nameErrMsg: ''
+        schema:
+          type: string
+      nodeParam:
+        template: Sentiment is negative
+        startFrameEnabled: false
+        appId: 680ab54f
+        uid: 12aabb81-cb6a-4c5d-94a7-d08616494ac4
+        templateErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/message-node-icon.png
+      description: Used to output intermediate results during workflow execution
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    sourceHandle: ''
+    target: plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3
+    sourceHandle: ''
+    target: spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+    type: customEdge
+    id: reactflow__edge-plugin::b31cf9b6-9e42-4646-a22b-1519ddc08da3-spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33
+    sourceHandle: ''
+    target: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    type: customEdge
+    id: reactflow__edge-spark-llm::67b6c6f2-7f10-4e81-9cf1-d8133c90aa33-decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    sourceHandle: intent-one-of::3f320a04-35a0-4a55-ac8e-af82b8b9dac8
+    target: message::236c49f6-68ef-4444-baeb-ec145a206e86
+    type: customEdge
+    id: reactflow__edge-decision-making::4ba6eea6-8062-4680-903c-35347f2915c2intent-one-of::3f320a04-35a0-4a55-ac8e-af82b8b9dac8-message::236c49f6-68ef-4444-baeb-ec145a206e86
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    sourceHandle: intent-one-of::aa9042e6-6965-4494-b655-56020a403916
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-decision-making::4ba6eea6-8062-4680-903c-35347f2915c2intent-one-of::aa9042e6-6965-4494-b655-56020a403916-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::4ba6eea6-8062-4680-903c-35347f2915c2
+    sourceHandle: intent-one-of::9fc27476-104c-457f-9146-db1a3b5fd20b
+    target: message::236c49f6-68ef-4444-baeb-ec145a206e86
+    type: customEdge
+    id: reactflow__edge-decision-making::4ba6eea6-8062-4680-903c-35347f2915c2intent-one-of::9fc27476-104c-457f-9146-db1a3b5fd20b-message::236c49f6-68ef-4444-baeb-ec145a206e86
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: message::236c49f6-68ef-4444-baeb-ec145a206e86
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-message::236c49f6-68ef-4444-baeb-ec145a206e86-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
